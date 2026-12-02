@@ -16,7 +16,9 @@ knitr::opts_chunk$set(
 # rpisco <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 <!-- badges: start -->
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![CRAN downloads: total](https://cranlogs.r-pkg.org/badges/grand-total/rpisco?color=green)](https://cran.r-project.org/package=rpisco)
+[![CRAN downloads: last week](https://cranlogs.r-pkg.org/badges/last-week/rpisco?color=green)](https://cran.r-project.org/package=rpisco)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.32411886-blue.svg)](https://doi.org/10.6084/m9.figshare.32411886)
 [![R-CMD-check](https://github.com/PaulESantos/rpisco/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/PaulESantos/rpisco/actions/workflows/R-CMD-check.yaml)

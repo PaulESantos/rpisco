@@ -6,7 +6,11 @@
 <!-- badges: start -->
 
 [![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![CRAN downloads:
+total](https://cranlogs.r-pkg.org/badges/grand-total/rpisco?color=green)](https://cran.r-project.org/package=rpisco)
+[![CRAN downloads: last
+week](https://cranlogs.r-pkg.org/badges/last-week/rpisco?color=green)](https://cran.r-project.org/package=rpisco)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.32411886-blue.svg)](https://doi.org/10.6084/m9.figshare.32411886)
@@ -85,7 +89,7 @@ desarrollados por SENAMHI DHI-SEH y colaboradores:
   (mm/mes).
 - `PISCOeo_pm_m.nc`: Serie mensual continua 1981–2016 (mm/mes).
 - `PISCOeo_pm_d.nc`: Serie diaria continua 1981–2016 (mm/día).
-- **Referencia:** Huerta et al. (2022), *Scientific Data*,
+- **Referencia:** Huerta et al. (2022), *Scientific Data*,
   [doi:10.1038/s41597-022-01373-8](https://doi.org/10.1038/s41597-022-01373-8).
 
 ### 4. Erosividad de Lluvia: PISCO_reed v1.0 (1981–2016)
@@ -111,9 +115,9 @@ desarrollados por SENAMHI DHI-SEH y colaboradores:
   - `PISCO_HyM_GR2M_rivers`: Red de drenaje y tramos de ríos
     principales.
   - `PISCO_HyM_ARNOVIC_catchments` y `PISCO_HyM_ARNOVIC_rivers`.
-- **Referencia:** Llauca et al. (2021), *Water*,
+- **Referencia:** Llauca et al. (2021), *Water*,
   [doi:10.3390/w13081048](https://doi.org/10.3390/w13081048); HydroShare
-  ([f1b537f3...](https://www.hydroshare.org/resource/f1b537f338f24533af5dab946b51d215/)).
+  ([f1b537f3…](https://www.hydroshare.org/resource/f1b537f338f24533af5dab946b51d215/)).
 
 ------------------------------------------------------------------------
 
@@ -563,7 +567,10 @@ productos empleados:
 
 ### Evapotranspiración de Referencia (PISCOeo_pm)
 
-- **Huerta, A., Bonnesoeur, V., Cuadros-Adriazola, J., Gutierrez, L., & Lavado-Casimiro, W. (2022).** PISCOeo_pm, a reference evapotranspiration gridded database based on FAO Penman-Monteith in Peru. *Scientific Data*, 9, 328.
+- **Huerta, A., Bonnesoeur, V., Cuadros-Adriazola, J., Gutierrez, L., &
+  Lavado-Casimiro, W. (2022).** PISCOeo_pm, a reference
+  evapotranspiration gridded database based on FAO Penman-Monteith in
+  Peru. *Scientific Data*, 9, 328.
   [doi:10.1038/s41597-022-01373-8](https://doi.org/10.1038/s41597-022-01373-8).
 
 ### Erosividad de Lluvia (PISCO_reed v1.0)
@@ -575,6 +582,9 @@ productos empleados:
 
 ### Caudales y Modelamiento Hidrológico (PISCO_HyM)
 
-- **Llauca, H., Lavado-Casimiro, W., Montesinos, C., Santini, W., & Rau, P. (2021).** PISCO_HyM_GR2M: A model of monthly water balance in Peru (1981–2020). *Water*, 13(8), 1048.
-  [doi:10.3390/w13081048](https://doi.org/10.3390/w13081048). HydroShare:
-  [https://www.hydroshare.org/resource/f1b537f338f24533af5dab946b51d215/](https://www.hydroshare.org/resource/f1b537f338f24533af5dab946b51d215/).
+- **Llauca, H., Lavado-Casimiro, W., Montesinos, C., Santini, W., &
+  Rau, P. (2021).** PISCO_HyM_GR2M: A model of monthly water balance in
+  Peru (1981–2020). *Water*, 13(8), 1048.
+  [doi:10.3390/w13081048](https://doi.org/10.3390/w13081048).
+  HydroShare:
+  <https://www.hydroshare.org/resource/f1b537f338f24533af5dab946b51d215/>.
