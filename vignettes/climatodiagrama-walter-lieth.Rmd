@@ -141,7 +141,7 @@ La temperatura media mensual se estima como $TMED = \frac{TMAX + TMIN}{2}$.
 
 Consideremos la ciudad de **Cusco** (latitud: $-13.53^\circ$, longitud: $-71.96^\circ$, elevación: $3399\text{ m}$):
 
-```{r, eval = FALSE}
+```{r}
 # 1. Autorizar la descarga de las normales climatológicas en la caché
 pisco_download("climatology")
 pisco_download("tmax_clim")
@@ -194,7 +194,7 @@ Cuando se analiza una cuenca hidrográfica, una reserva natural o una provincia 
 
 A continuación se muestra cómo procesar un polígono (por ejemplo, la provincia de **Anta**, Cusco obtenida con `geoperu`):
 
-```{r, eval = FALSE}
+```{r}
 library(geoperu)
 
 # 1. Obtener la geometría de la provincia
