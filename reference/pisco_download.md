@@ -84,10 +84,10 @@ fpath_pr <- pisco_download("monthly")
 #> 
 #> ── Downloading PISCO dataset: monthly (PISCOp_m) ──
 #> 
-#> ℹ Variable: "precipitation" | File: "PISCOp_m.nc" | Size: ~53.98 MB
+#> ℹ Variable: "precipitation" | File: "PISCOp_m.nc" | Size: ~53.93 MB
 #> ℹ Period: "1981-01 to 2025-12" | Resolution: "0.10 deg (~10 km)"
 #> ℹ Source: Figshare repository
-#> ✔ MD5 checksum verified successfully: "fbf4f19b5d537183a75d08615c404010"
+#> ✔ MD5 checksum verified successfully: "1a2c23d9e1bfefee4166f4dc046d87a0"
 #> ✔ Dataset saved successfully to: /home/runner/.cache/R/rpisco/PISCOp_m.nc
 
 # Download climatological normal maximum temperature (0.52 MB)
