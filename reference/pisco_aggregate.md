@@ -67,15 +67,4 @@ r_ann <- pisco_aggregate(r, by = "year", fun = "sum")
 
 # Multi-year mean monthly cycle
 r_cycle <- pisco_aggregate(r, by = "month", fun = "mean")
-
-# \donttest{
-# Real PISCO download
-r_pisco <- pisco_read("monthly")
-#> Error in pisco_read("monthly"): ✖ File not found in the local cache:
-#>   /home/runner/.cache/R/rpisco/PISCOp_m.nc.
-#> ℹ Download it explicitly with `pisco_download('monthly')`.
-#> ℹ Or call `pisco_read('monthly', download = TRUE)` to authorize this download.
-r_seas <- pisco_aggregate(r_pisco, by = "season_senamhi", fun = "sum")
-#> Error: object 'r_pisco' not found
-# }
 ```

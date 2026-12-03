@@ -75,26 +75,20 @@ pisco_read(
 
 A
 [terra::SpatRaster](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
-object (for gridded data) or an `sf` object (for vector hydrography).
+object (for gridded data) or an `sf` object (for vector hydrography). If
+an explicitly requested download fails, returns `NULL` invisibly with an
+informative message.
 
 ## Examples
 
 ``` r
-# \donttest{
-# Read monthly precipitation
-r_pr <- pisco_read("monthly")
-
-# Read normal maximum temperature 1981-2010
-r_tx <- pisco_read("tmax_clim")
-
-# Read reference evapotranspiration climatology
-r_eto <- pisco_read("eto_clim")
-#> Error in pisco_read("eto_clim"): ✖ File not found in the local cache:
-#>   /home/runner/.cache/R/rpisco/eo_mean_1981-2010.nc.
-#> ℹ Download it explicitly with `pisco_download('eto_clim')`.
-#> ℹ Or call `pisco_read('eto_clim', download = TRUE)` to authorize this download.
-
-# Read rainfall erosivity R-factor
-r_ero <- pisco_read("erosivity_r")
-# }
+# Read a small local raster without Internet access or a populated cache.
+r <- terra::rast(nrows = 2, ncols = 2, nlyrs = 12,
+                 xmin = -76, xmax = -74, ymin = -12, ymax = -10,
+                 crs = "EPSG:4326")
+terra::values(r) <- rep(1:12, each = terra::ncell(r))
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+r_pr <- pisco_read("monthly", file = f)
+unlink(f)
 ```

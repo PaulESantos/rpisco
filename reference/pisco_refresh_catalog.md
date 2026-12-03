@@ -25,13 +25,15 @@ pisco_refresh_catalog(timeout = 30, quiet = FALSE)
 ## Value
 
 A [tibble::tibble](https://tibble.tidyverse.org/reference/tibble.html)
-with refreshed metadata, invisibly.
+with refreshed metadata, invisibly. Unavailable or malformed remote
+metadata is skipped with an informative message and existing catalog
+entries are retained.
 
 ## Examples
 
 ``` r
-# \donttest{
+# Explicitly query the remote repositories in an interactive session.
+if (interactive()) {
 pisco_refresh_catalog()
-#> ✔ Refreshed metadata for 7 PISCO file(s).
-# }
+}
 ```

@@ -185,6 +185,12 @@ mensual 1981–2010 de 12 capas).
 La temperatura media mensual se estima como
 $`TMED = \frac{TMAX + TMIN}{2}`$.
 
+Los flujos B y C requieren descargas de Internet y se muestran sin
+ejecutarse durante la construcción de esta viñeta. Ejecútelos
+manualmente cuando los repositorios estén disponibles; si una descarga
+devuelve `NULL`, detenga el flujo antes de leer o procesar los datos. El
+flujo C requiere además `geoperu`.
+
 ### Paso a paso: Extracción para una coordenada geográfica
 
 Consideremos la ciudad de **Cusco** (latitud: $`-13.53^\circ`$,

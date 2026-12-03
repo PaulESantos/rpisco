@@ -66,15 +66,4 @@ pt <- sf::st_point(c(-75, -10))
 poly_sf <- sf::st_sf(data.frame(id = 1),
                      geometry = sf::st_sfc(sf::st_buffer(pt, 1), crs = 4326))
 r_basin <- pisco_clip(r, mask = poly_sf)
-
-# \donttest{
-# Real PISCO download
-r_pisco <- pisco_read("monthly")
-#> Error in pisco_read("monthly"): ✖ File not found in the local cache:
-#>   /home/runner/.cache/R/rpisco/PISCOp_m.nc.
-#> ℹ Download it explicitly with `pisco_download('monthly')`.
-#> ℹ Or call `pisco_read('monthly', download = TRUE)` to authorize this download.
-r_sub <- pisco_clip(r_pisco, mask = c(-77.5, -12.5, -76.0, -11.5))
-#> Error: object 'r_pisco' not found
-# }
 ```

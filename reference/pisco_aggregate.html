@@ -9,7 +9,7 @@ multi-year climatology, or SENAMHI hydrological seasons (Wet: Nov–Apr, Dry: Ma
 
     <a class="navbar-brand me-2" href="../index.html">rpisco</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -102,16 +102,6 @@ Default is <code>"sum"</code> (for precipitation accumulations).</p></dd>
 <span class="r-in"><span><span class="co"># Multi-year mean monthly cycle</span></span></span>
 <span class="r-in"><span><span class="va">r_cycle</span> <span class="op">&lt;-</span> <span class="fu">pisco_aggregate</span><span class="op">(</span><span class="va">r</span>, by <span class="op">=</span> <span class="st">"month"</span>, fun <span class="op">=</span> <span class="st">"mean"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="co"># Real PISCO download</span></span></span>
-<span class="r-in"><span><span class="va">r_pisco</span> <span class="op">&lt;-</span> <span class="fu"><a href="pisco_read.html">pisco_read</a></span><span class="op">(</span><span class="st">"monthly"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in pisco_read("monthly"):</span> <span style="color: #BB0000;">✖</span> File not found in the local cache:</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">/home/runner/.cache/R/rpisco/PISCOp_m.nc</span>.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Download it explicitly with `pisco_download('monthly')`.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Or call `pisco_read('monthly', download = TRUE)` to authorize this download.</span>
-<span class="r-in"><span><span class="va">r_seas</span> <span class="op">&lt;-</span> <span class="fu">pisco_aggregate</span><span class="op">(</span><span class="va">r_pisco</span>, by <span class="op">=</span> <span class="st">"season_senamhi"</span>, fun <span class="op">=</span> <span class="st">"sum"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'r_pisco' not found</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -11,7 +11,7 @@ unless overwrite = TRUE."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">rpisco</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -110,46 +110,24 @@ an explicit user request to download data. Default is <code>TRUE</code>.</p></dd
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Character. The absolute path to the downloaded (or cached) file.</p>
+    <p>Character. The absolute path to the downloaded (or cached) file.
+If the remote resource is unavailable or fails validation, returns <code>NULL</code>
+invisibly with an informative message; no incomplete file is cached.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Downloads require Internet access and may transfer large files.</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span><span class="co"># Download monthly precipitation (56.6 MB)</span></span></span>
 <span class="r-in"><span><span class="va">fpath_pr</span> <span class="op">&lt;-</span> <span class="fu">pisco_download</span><span class="op">(</span><span class="st">"monthly"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Refreshed metadata for 7 PISCO file(s).</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Downloading PISCO dataset: monthly (PISCOp_m)</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Variable: <span style="color: #0000BB;">"precipitation"</span> | File: <span style="color: #0000BB;">"PISCOp_m.nc"</span> | Size: ~53.93 MB</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Period: <span style="color: #0000BB;">"1981-01 to 2025-12"</span> | Resolution: <span style="color: #0000BB;">"0.10 deg (~10 km)"</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Source: Figshare repository</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> MD5 checksum verified successfully: <span style="color: #0000BB;">"1a2c23d9e1bfefee4166f4dc046d87a0"</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Dataset saved successfully to: <span style="color: #0000BB;">/home/runner/.cache/R/rpisco/PISCOp_m.nc</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Download climatological normal maximum temperature (0.52 MB)</span></span></span>
 <span class="r-in"><span><span class="va">fpath_tx</span> <span class="op">&lt;-</span> <span class="fu">pisco_download</span><span class="op">(</span><span class="st">"tmax_clim"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Refreshed metadata for 7 PISCO file(s).</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Downloading PISCO dataset: tmax_clim (PISCOt_tx_clim)</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Variable: <span style="color: #0000BB;">"temperature"</span> | File: <span style="color: #0000BB;">"tmax_mean_1981-2010_010.nc"</span> | Size: ~0.52 MB</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Period: <span style="color: #0000BB;">"1981-2010 normal"</span> | Resolution: <span style="color: #0000BB;">"0.10 deg (~10 km)"</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Source: Figshare repository</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Dataset saved successfully to: <span style="color: #0000BB;">/home/runner/.cache/R/rpisco/tmax_mean_1981-2010_010.nc</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Download rainfall erosivity R-factor (1.75 MB)</span></span></span>
 <span class="r-in"><span><span class="va">fpath_re</span> <span class="op">&lt;-</span> <span class="fu">pisco_download</span><span class="op">(</span><span class="st">"erosivity_r"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Refreshed metadata for 7 PISCO file(s).</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Downloading PISCO dataset: erosivity_r (PISCOa_re)</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Variable: <span style="color: #0000BB;">"erosivity"</span> | File: <span style="color: #0000BB;">"PISCOa_re.nc"</span> | Size: ~1.75 MB</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Period: <span style="color: #0000BB;">"2001-2020"</span> | Resolution: <span style="color: #0000BB;">"0.10 deg (~10 km)"</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Source: Figshare repository</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Dataset saved successfully to: <span style="color: #0000BB;">/home/runner/.cache/R/rpisco/PISCOa_re.nc</span></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
