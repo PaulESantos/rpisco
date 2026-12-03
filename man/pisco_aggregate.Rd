@@ -49,9 +49,4 @@ r_ann <- pisco_aggregate(r, by = "year", fun = "sum")
 # Multi-year mean monthly cycle
 r_cycle <- pisco_aggregate(r, by = "month", fun = "mean")
 
-\donttest{
-# Real PISCO download
-r_pisco <- pisco_read("monthly")
-r_seas <- pisco_aggregate(r_pisco, by = "season_senamhi", fun = "sum")
-}
 }

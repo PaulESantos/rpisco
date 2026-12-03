@@ -137,11 +137,16 @@ En muchas localidades andinas o amazónicas no se cuenta con estaciones meteorol
 
 La temperatura media mensual se estima como $TMED = \frac{TMAX + TMIN}{2}$.
 
+Los flujos B y C requieren descargas de Internet y se muestran sin ejecutarse
+durante la construcción de esta viñeta. Ejecútelos manualmente cuando los
+repositorios estén disponibles; si una descarga devuelve `NULL`, detenga el
+flujo antes de leer o procesar los datos. El flujo C requiere además `geoperu`.
+
 ### Paso a paso: Extracción para una coordenada geográfica
 
 Consideremos la ciudad de **Cusco** (latitud: $-13.53^\circ$, longitud: $-71.96^\circ$, elevación: $3399\text{ m}$):
 
-```{r}
+```{r, eval = FALSE}
 # 1. Autorizar la descarga de las normales climatológicas en la caché
 pisco_download("climatology")
 pisco_download("tmax_clim")
@@ -194,7 +199,7 @@ Cuando se analiza una cuenca hidrográfica, una reserva natural o una provincia 
 
 A continuación se muestra cómo procesar un polígono (por ejemplo, la provincia de **Anta**, Cusco obtenida con `geoperu`):
 
-```{r}
+```{r, eval = FALSE}
 library(geoperu)
 
 # 1. Obtener la geometría de la provincia

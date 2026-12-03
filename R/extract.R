@@ -30,11 +30,6 @@
 #'                      geometry = sf::st_sfc(p1, crs = 4326))
 #' df_basin <- pisco_extract(r, polygons = poly_sf, id_col = "basin_name")
 #'
-#' \donttest{
-#' # Real PISCO download
-#' r_pisco <- pisco_read("monthly")
-#' df_pt <- pisco_extract(r_pisco, points = c(-71.96, -13.53))
-#' }
 pisco_extract <- function(x,
                           points = NULL,
                           polygons = NULL,

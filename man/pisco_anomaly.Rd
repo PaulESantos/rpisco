@@ -51,10 +51,4 @@ anom_diff <- pisco_anomaly(r_m, baseline = r_clim, type = "difference")
 # Percentage anomaly
 anom_pct <- pisco_anomaly(r_m, baseline = r_clim, type = "percentage")
 
-\donttest{
-# Real PISCO download
-r_m <- pisco_read("monthly", dates = c(1997, 1998))
-r_clim <- pisco_read("climatology")
-anom_pct <- pisco_anomaly(r_m, baseline = r_clim, type = "percentage")
-}
 }

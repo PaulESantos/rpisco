@@ -27,22 +27,20 @@
 #' @param download Logical. If `TRUE` and file is not cached, downloads it after
 #'   this explicit request. Default is `FALSE` to avoid implicit network access.
 #'
-#' @return A [terra::SpatRaster] object (for gridded data) or an `sf` object (for vector hydrography).
+#' @return A [terra::SpatRaster] object (for gridded data) or an `sf` object
+#'   (for vector hydrography). If an explicitly requested download fails, returns
+#'   `NULL` invisibly with an informative message.
 #' @export
 #' @examples
-#' \donttest{
-#' # Read monthly precipitation
-#' r_pr <- pisco_read("monthly")
-#'
-#' # Read normal maximum temperature 1981-2010
-#' r_tx <- pisco_read("tmax_clim")
-#'
-#' # Read reference evapotranspiration climatology
-#' r_eto <- pisco_read("eto_clim")
-#'
-#' # Read rainfall erosivity R-factor
-#' r_ero <- pisco_read("erosivity_r")
-#' }
+#' # Read a small local raster without Internet access or a populated cache.
+#' r <- terra::rast(nrows = 2, ncols = 2, nlyrs = 12,
+#'                  xmin = -76, xmax = -74, ymin = -12, ymax = -10,
+#'                  crs = "EPSG:4326")
+#' terra::values(r) <- rep(1:12, each = terra::ncell(r))
+#' f <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, f)
+#' r_pr <- pisco_read("monthly", file = f)
+#' unlink(f)
 pisco_read <- function(dataset = c("monthly", "daily", "climatology",
                                   "tmax_daily", "tmin_daily", "tmax_clim", "tmin_clim",
                                   "eto_clim", "erosivity_r", "erosivity_density",
@@ -68,6 +66,7 @@ pisco_read <- function(dataset = c("monthly", "daily", "climatology",
       if (isTRUE(download)) {
         cli::cli_alert_info("Dataset '{resolved_ds}' not found in cache. Starting download...")
         cached_path <- pisco_download(resolved_ds)
+        if (is.null(cached_path)) return(invisible(NULL))
       } else {
         cli::cli_abort(c(
           "x" = "File not found in the local cache: {.file {cached_path}}.",

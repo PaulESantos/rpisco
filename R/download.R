@@ -24,9 +24,12 @@
 #'   an explicit user request to download data. Default is `TRUE`.
 #'
 #' @return Character. The absolute path to the downloaded (or cached) file.
+#'   If the remote resource is unavailable or fails validation, returns `NULL`
+#'   invisibly with an informative message; no incomplete file is cached.
 #' @export
 #' @examples
-#' \donttest{
+#' # Downloads require Internet access and may transfer large files.
+#' if (interactive()) {
 #' # Download monthly precipitation (56.6 MB)
 #' fpath_pr <- pisco_download("monthly")
 #'
@@ -89,23 +92,27 @@ pisco_download <- function(dataset = c("monthly", "daily", "climatology",
   resp <- tryCatch(
     httr2::req_perform(req, path = temp_download),
     error = function(e) {
-      cli::cli_abort(c(
-        "x" = "Failed to download {.val {info$filename}} from {info$source}.",
+      cli::cli_inform(c(
+        "!" = "Failed to download {.val {info$filename}} from {info$source}.",
         "i" = "URL: {.url {info$download_url}}",
-        "i" = "Details: {e$message}"
+        "i" = "Details: {conditionMessage(e)}"
       ))
+      NULL
     }
   )
   
+  if (is.null(resp)) return(invisible(NULL))
+
   # Verify MD5 checksum if available and requested
   if (isTRUE(verify_md5) && !is.na(info$md5)) {
     computed_hash <- tools::md5sum(temp_download)[[1]]
     if (computed_hash != info$md5) {
-      cli::cli_abort(c(
-        "x" = "MD5 checksum verification failed for {info$filename}.",
+      cli::cli_inform(c(
+        "!" = "MD5 checksum verification failed for {info$filename}.",
         "i" = "Expected: {info$md5}",
         "i" = "Received: {computed_hash}"
       ))
+      return(invisible(NULL))
     }
     if (!quiet) {
       cli::cli_alert_success("MD5 checksum verified successfully: {.val {computed_hash}}")
@@ -113,12 +120,15 @@ pisco_download <- function(dataset = c("monthly", "daily", "climatology",
   } else {
     # Check that file has non-zero size
     if (file.size(temp_download) < 100) {
-      cli::cli_abort("Downloaded file {.file {info$filename}} is empty or corrupted.")
+      cli::cli_inform("Downloaded file {.file {info$filename}} is empty or corrupted.")
+      return(invisible(NULL))
     }
   }
   
   # Move to destination
-  file.copy(temp_download, target_file, overwrite = TRUE)
+  if (!file.copy(temp_download, target_file, overwrite = TRUE)) {
+    cli::cli_abort("Could not save downloaded file to {.file {target_file}}.")
+  }
   
   if (!quiet) {
     cli::cli_alert_success("Dataset saved successfully to: {.file {target_file}}")

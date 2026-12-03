@@ -1,6 +1,6 @@
 Package: rpisco
 Title: Access and Process PISCO High-Resolution Climate Grids for Peru
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person(given = "Paul Efren", 
            family = "Santos Andrade",

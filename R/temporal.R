@@ -33,11 +33,6 @@
 #' # Multi-year mean monthly cycle
 #' r_cycle <- pisco_aggregate(r, by = "month", fun = "mean")
 #'
-#' \donttest{
-#' # Real PISCO download
-#' r_pisco <- pisco_read("monthly")
-#' r_seas <- pisco_aggregate(r_pisco, by = "season_senamhi", fun = "sum")
-#' }
 pisco_aggregate <- function(x,
                             by = c("year", "month", "season_senamhi", "hydrological_year", "climatology"),
                             fun = "sum") {
@@ -134,12 +129,6 @@ pisco_aggregate <- function(x,
 #' # Percentage anomaly
 #' anom_pct <- pisco_anomaly(r_m, baseline = r_clim, type = "percentage")
 #'
-#' \donttest{
-#' # Real PISCO download
-#' r_m <- pisco_read("monthly", dates = c(1997, 1998))
-#' r_clim <- pisco_read("climatology")
-#' anom_pct <- pisco_anomaly(r_m, baseline = r_clim, type = "percentage")
-#' }
 pisco_anomaly <- function(x,
                           baseline = NULL,
                           type = c("percentage", "difference"),

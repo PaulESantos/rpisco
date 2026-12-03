@@ -47,7 +47,9 @@ to crop/mask the raster upon reading. Alias for \code{mask}.}
 this explicit request. Default is \code{FALSE} to avoid implicit network access.}
 }
 \value{
-A \link[terra:SpatRaster]{terra::SpatRaster} object (for gridded data) or an \code{sf} object (for vector hydrography).
+A \link[terra:SpatRaster]{terra::SpatRaster} object (for gridded data) or an \code{sf} object
+(for vector hydrography). If an explicitly requested download fails, returns
+\code{NULL} invisibly with an informative message.
 }
 \description{
 Reads a PISCO dataset into memory or memory-mapped objects (\link[terra:SpatRaster]{terra::SpatRaster}
@@ -56,17 +58,13 @@ not present locally, it can be downloaded after the caller explicitly sets
 \code{download = TRUE}.
 }
 \examples{
-\donttest{
-# Read monthly precipitation
-r_pr <- pisco_read("monthly")
-
-# Read normal maximum temperature 1981-2010
-r_tx <- pisco_read("tmax_clim")
-
-# Read reference evapotranspiration climatology
-r_eto <- pisco_read("eto_clim")
-
-# Read rainfall erosivity R-factor
-r_ero <- pisco_read("erosivity_r")
-}
+# Read a small local raster without Internet access or a populated cache.
+r <- terra::rast(nrows = 2, ncols = 2, nlyrs = 12,
+                 xmin = -76, xmax = -74, ymin = -12, ymax = -10,
+                 crs = "EPSG:4326")
+terra::values(r) <- rep(1:12, each = terra::ncell(r))
+f <- tempfile(fileext = ".tif")
+terra::writeRaster(r, f)
+r_pr <- pisco_read("monthly", file = f)
+unlink(f)
 }

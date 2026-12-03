@@ -42,9 +42,4 @@ poly_sf <- sf::st_sf(data.frame(id = 1),
                      geometry = sf::st_sfc(sf::st_buffer(pt, 1), crs = 4326))
 r_basin <- pisco_clip(r, mask = poly_sf)
 
-\donttest{
-# Real PISCO download
-r_pisco <- pisco_read("monthly")
-r_sub <- pisco_clip(r_pisco, mask = c(-77.5, -12.5, -76.0, -11.5))
-}
 }

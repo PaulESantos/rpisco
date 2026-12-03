@@ -9,10 +9,13 @@
 #' @param timeout Numeric. Maximum seconds for each metadata request.
 #' @param quiet Logical. If `TRUE`, suppresses informational messages.
 #'
-#' @return A [tibble::tibble] with refreshed metadata, invisibly.
+#' @return A [tibble::tibble] with refreshed metadata, invisibly. Unavailable
+#'   or malformed remote metadata is skipped with an informative message and
+#'   existing catalog entries are retained.
 #' @export
 #' @examples
-#' \donttest{
+#' # Explicitly query the remote repositories in an interactive session.
+#' if (interactive()) {
 #' pisco_refresh_catalog()
 #' }
 pisco_refresh_catalog <- function(timeout = 30, quiet = FALSE) {
@@ -22,7 +25,25 @@ pisco_refresh_catalog <- function(timeout = 30, quiet = FALSE) {
     req <- httr2::request(url) |>
       httr2::req_timeout(timeout) |>
       httr2::req_retry(max_tries = 3, backoff = ~ 1)
-    httr2::resp_body_json(httr2::req_perform(req), simplifyVector = FALSE)
+    body <- httr2::resp_body_json(httr2::req_perform(req), simplifyVector = FALSE)
+    field <- if (grepl("api.figshare.com", url, fixed = TRUE)) "files" else "results"
+    entries <- if (is.list(body)) body[[field]] else NULL
+    if (!is.list(entries)) stop("Unexpected metadata format.")
+    valid_text <- function(x) is.character(x) && length(x) == 1L && !is.na(x) && nzchar(x)
+    for (entry in entries) {
+      if (!is.list(entry)) stop("Unexpected file metadata format.")
+      name <- if (field == "files") entry$name else entry$file_name
+      link <- if (field == "files") entry$download_url else entry$url
+      size <- entry$size
+      checksum <- if (field == "files") entry$computed_md5 else entry$checksum
+      if (!valid_text(name) || !valid_text(link) ||
+          !grepl("^https?://", link) || !is.numeric(size) ||
+          length(size) != 1L || !is.finite(size) || size < 0 ||
+          (!is.null(checksum) && !valid_text(checksum))) {
+        stop("Incomplete or invalid file metadata.")
+      }
+    }
+    body
   }
 
   catalog <- .pisco_current_files()
@@ -34,7 +55,7 @@ pisco_refresh_catalog <- function(timeout = 30, quiet = FALSE) {
     article <- tryCatch(
       fetch_json(paste0("https://api.figshare.com/v2/articles/", article_id)),
       error = function(e) {
-        if (!quiet) cli::cli_warn("Could not refresh Figshare metadata: {conditionMessage(e)}")
+        if (!quiet) cli::cli_inform("Could not refresh Figshare metadata: {conditionMessage(e)}")
         NULL
       }
     )
@@ -47,7 +68,7 @@ pisco_refresh_catalog <- function(timeout = 30, quiet = FALSE) {
       catalog[[key]]$download_url <- remote$download_url
       catalog[[key]]$size_bytes <- as.numeric(remote$size)
       catalog[[key]]$size_mb <- round(as.numeric(remote$size) / 1024^2, 2)
-      catalog[[key]]$md5 <- remote$computed_md5
+      catalog[[key]]$md5 <- if (is.null(remote$computed_md5)) NA_character_ else remote$computed_md5
       refreshed <- c(refreshed, key)
     }
   }
@@ -58,7 +79,7 @@ pisco_refresh_catalog <- function(timeout = 30, quiet = FALSE) {
     manifest <- tryCatch(
       fetch_json(paste0("https://www.hydroshare.org/hsapi/resource/", resource_id, "/files/")),
       error = function(e) {
-        if (!quiet) cli::cli_warn("Could not refresh HydroShare metadata: {conditionMessage(e)}")
+        if (!quiet) cli::cli_inform("Could not refresh HydroShare metadata: {conditionMessage(e)}")
         NULL
       }
     )

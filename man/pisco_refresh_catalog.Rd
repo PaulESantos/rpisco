@@ -12,7 +12,9 @@ pisco_refresh_catalog(timeout = 30, quiet = FALSE)
 \item{quiet}{Logical. If \code{TRUE}, suppresses informational messages.}
 }
 \value{
-A \link[tibble:tibble]{tibble::tibble} with refreshed metadata, invisibly.
+A \link[tibble:tibble]{tibble::tibble} with refreshed metadata, invisibly. Unavailable
+or malformed remote metadata is skipped with an informative message and
+existing catalog entries are retained.
 }
 \description{
 Queries the public Figshare and HydroShare metadata APIs and refreshes the
@@ -21,7 +23,8 @@ operation retrieves metadata only; it never downloads a PISCO data file.
 It is opt-in so package loading and ordinary reads remain offline.
 }
 \examples{
-\donttest{
+# Explicitly query the remote repositories in an interactive session.
+if (interactive()) {
 pisco_refresh_catalog()
 }
 }

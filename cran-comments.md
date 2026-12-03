@@ -1,39 +1,41 @@
-## Resubmission
+## Maintenance update: rpisco 0.1.1
 
-This is a resubmission of package 'rpisco' (v0.1.0) following feedback from CRAN reviewer Leonore Hochhauser:
+This update addresses Brian Ripley's report of 2026-12-02 (correction requested
+before 2027-01-11).
 
-> 1. "We still see \dontrun{} being used, please replace it with \donttest{} or reply-all and explain why \dontrun{} is necessary here."
-> 2. "Some code lines in examples are commented out. Please never do that. Ideally find toy examples that can be regularly executed and checked. Lengthy examples (> 5 sec), can be wrapped in \donttest{}."
+### Examples with --run-donttest
 
-### Changes in this resubmission
+Processing examples now use self-contained toy rasters. The reading example
+creates and removes a small temporary raster. No example requires a populated
+PISCO cache during non-interactive checks. The two remote-data workflows in
+the Walter-Lieth vignette are shown with `eval = FALSE`; its bundled-data
+examples continue to run. Explicit download and remote catalog
+examples are guarded by `if (interactive())` because they access external
+repositories and may transfer large datasets.
 
-* Replaced `\dontrun{}` with `\donttest{}`:
-  - In `climatodiagrama()`, replaced the `\dontrun{}` block with `\donttest{}` and converted it into a safe, executable example using `tempfile()` for writing and reading a sample CSV, ensuring no files are left in the working directory.
+### Unavailable or changed Internet resources
 
-* Removed commented-out code in examples:
-  - Removed commented-out code lines in `pisco_clip()` (`# r_basin <- pisco_clip(r, mask = basin_sf)`) and `pisco_extract()` (`# df_basin <- pisco_extract(r, polygons = basins_sf, id_col = "basin_name")`).
+Download failures and invalid downloaded content now produce informative messages
+and return NULL invisibly, without warnings or errors. Partial downloads are
+removed and existing cached files are preserved. `pisco_read(download = TRUE)`
+propagates that result without attempting to open a missing file.
 
-* Added executable toy examples:
-  - Added self-contained, lightweight toy examples for `pisco_clip()`, `pisco_extract()`, `pisco_aggregate()`, and `pisco_anomaly()`. These create small in-memory `SpatRaster` and `sf` polygon objects that execute in milliseconds, allowing examples to be regularly executed and tested during R CMD check without requiring external data downloads.
-  - Lengthy examples requiring remote data downloads remain safely wrapped in `\donttest{}`.
+Catalog refresh failures, including unexpected response schemas, produce messages
+and retain existing metadata. Invalid user inputs and missing explicitly supplied
+local files still produce errors.
 
-### Earlier feedback (Uwe Ligges)
+Offline regression tests cover connection failures, invalid checksums, truncated
+content, changed metadata schemas, cache preservation, NULL propagation, and
+successful downloads.
 
-* Fixed all invalid URLs:
-  - Removed `https://PaulESantos.github.io/rpisco/` from `DESCRIPTION` (only canonical repository URL `https://github.com/PaulESantos/rpisco` is listed).
-  - Updated PISCOeo_pm reference to Huerta et al. (2022), Scientific Data, <https://doi.org/10.1038/s41597-022-01373-8>.
-  - Updated PISCO_HyM reference to Llauca et al. (2021), Water, <https://doi.org/10.3390/w13081048> and active HydroShare resource <https://www.hydroshare.org/resource/f1b537f338f24533af5dab946b51d215/>.
-  - Verified with `urlchecker::url_check()` that all URLs return HTTP 200.
+### Validation
 
-## R CMD check results
+Validated on Windows with R 4.6.2 and a UTF-8 locale:
 
-0 errors | 0 warnings | 1 note
+* `R CMD build`: successful, including all six vignettes.
+* `R CMD check --run-donttest --no-manual rpisco_0.1.1.tar.gz`: Status: OK
+  (0 errors, 0 warnings, 0 notes), using an empty package cache.
+* testthat: 161 passed, 0 failures, 0 warnings, 0 skips.
 
-### Notes
-
-* Note: "New submission" (this is the first CRAN release of rpisco).
-
-* Note: "Possibly misspelled words in DESCRIPTION"
-  - ARNOVIC, Climatological, DHI, Figshare, HyM, HydroShare, PISCO, PISCOeo, PISCOp, PISCOt, SEH, SENAMHI, climatologies, erosivity, evapotranspiration, hydrological, streamflow.
-  - These are legitimate domain-specific scientific terminology, model/product acronyms, and institutional names (SENAMHI: Servicio Nacional de Meteorología e Hidrología del Perú, DHI-SEH, HydroShare, Figshare). All terms are spelled correctly in context.
-
+The PDF manual was not checked (`--no-manual`). The Fedora/R-devel
+configuration from the CRAN report was not available locally.

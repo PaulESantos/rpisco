@@ -45,6 +45,8 @@ an explicit user request to download data. Default is \code{TRUE}.}
 }
 \value{
 Character. The absolute path to the downloaded (or cached) file.
+If the remote resource is unavailable or fails validation, returns \code{NULL}
+invisibly with an informative message; no incomplete file is cached.
 }
 \description{
 Downloads a PISCO dataset from official repositories (Figshare or HydroShare)
@@ -52,7 +54,8 @@ to the local cache directory. If the file is already cached, download is skipped
 unless \code{overwrite = TRUE}.
 }
 \examples{
-\donttest{
+# Downloads require Internet access and may transfer large files.
+if (interactive()) {
 # Download monthly precipitation (56.6 MB)
 fpath_pr <- pisco_download("monthly")
 
