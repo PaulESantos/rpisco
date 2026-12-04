@@ -1,5 +1,8 @@
 ## Maintenance update: rpisco 0.1.1
 
+CRAN currently lists rpisco 0.1.0 (published 2026-11-29; verified 2026-12-03).
+This submission is the maintenance release 0.1.1.
+
 This update addresses Brian Ripley's report of 2026-12-02 (correction requested
 before 2027-01-11).
 
@@ -37,5 +40,9 @@ Validated on Windows with R 4.6.2 and a UTF-8 locale:
   (0 errors, 0 warnings, 0 notes), using an empty package cache.
 * testthat: 161 passed, 0 failures, 0 warnings, 0 skips.
 
-The PDF manual was not checked (`--no-manual`). The Fedora/R-devel
-configuration from the CRAN report was not available locally.
+The maintainer additionally ran `devtools::check(manual = TRUE, cran = TRUE)`
+on Windows with R 4.6.2. The supplied check log reports 0 errors, 0 warnings,
+and 0 notes, including examples with `--run-donttest`, tests, vignette rebuilding,
+and both PDF and HTML manuals. Incoming remote checks were disabled in that run.
+
+The Fedora/R-devel configuration from the CRAN report was not available locally.
